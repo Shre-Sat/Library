@@ -1,0 +1,56 @@
+
+books = []
+issued_books = []
+def add_book():
+    while True:
+        book_name = input("Enter the name of the book: ")
+        books.append(book_name)
+        print(f"{book_name} has been added to the library.")
+        continue_adding = input("Do you want to add another book? (yes/no): ")
+        if continue_adding.lower() != "yes":
+            break
+def show_books():
+    if not books:
+        print("No books in the library.😭")
+    else:
+        print("Books available in the library:")
+        for book in books:
+            print(book)
+def issue_book():
+    book_name = input("Enter the name of the book 📔 to issue: ")
+    if book_name in books:
+        books.remove(book_name)
+        issued_books.append(book_name)
+        print(f"{book_name} has been issued.")
+        print(f"Books currently remaining are: {books}")
+    else:
+        print(f"{book_name} is not available in the library.😔")
+def return_book():
+    book_name = input("Enter the name of the book 📔 to return: ")
+    if book_name in issued_books:
+        issued_books.remove(book_name)
+        books.append(book_name)
+        print(f"{book_name} has been returned. Thank you!😊")
+    else:
+        print(f"{book_name} was not issued from this library.😔")   
+def menu():
+    while True:
+        print("\nLibrary Management System")
+        print("1. Add Book")
+        print("2. Show Books")
+        print("3. Issue Book")
+        print("4. Return Book")  
+        print("5. Exit")  
+        choice = int(input("Enter your choice (1-5): "))
+        if choice == 1:
+            add_book()
+        if choice == 2:
+            show_books()
+        if choice == 3:
+            issue_book()
+        if choice == 4:
+            return_book()
+        if choice == 5:
+            print("Thank you for using the Library Management System! ")
+            break
+menu()
